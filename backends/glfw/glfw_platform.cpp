@@ -487,79 +487,147 @@ void GlfwPlatform::onMouse(GLFWwindow* w, int button, int action, int mods) {
 Key GlfwPlatform::mapKey(int k) {
 	// GLFW's printable-key codes are the ASCII uppercase values, matching the platform
 	// Key contract, so all of Space..Grave can be mapped directly.
-	if (k >= GLFW_KEY_SPACE && k <= GLFW_KEY_GRAVE_ACCENT) return static_cast<Key>(k);
+	if (k >= GLFW_KEY_SPACE && k <= GLFW_KEY_GRAVE_ACCENT)
+		return static_cast<Key>(k);
 	switch (k) {
-	case GLFW_KEY_ESCAPE: return Key::Escape;
-	case GLFW_KEY_ENTER: return Key::Enter;
-	case GLFW_KEY_TAB: return Key::Tab;
-	case GLFW_KEY_BACKSPACE: return Key::Backspace;
-	case GLFW_KEY_INSERT: return Key::Insert;
-	case GLFW_KEY_DELETE: return Key::Delete;
-	case GLFW_KEY_RIGHT: return Key::Right;
-	case GLFW_KEY_LEFT: return Key::Left;
-	case GLFW_KEY_DOWN: return Key::Down;
-	case GLFW_KEY_UP: return Key::Up;
-	case GLFW_KEY_PAGE_UP: return Key::PageUp;
-	case GLFW_KEY_PAGE_DOWN: return Key::PageDown;
-	case GLFW_KEY_HOME: return Key::Home;
-	case GLFW_KEY_END: return Key::End;
-	case GLFW_KEY_CAPS_LOCK: return Key::CapsLock;
-	case GLFW_KEY_SCROLL_LOCK: return Key::ScrollLock;
-	case GLFW_KEY_NUM_LOCK: return Key::NumLock;
-	case GLFW_KEY_PRINT_SCREEN: return Key::PrintScreen;
-	case GLFW_KEY_PAUSE: return Key::Pause;
-	case GLFW_KEY_F1: return Key::F1;
-	case GLFW_KEY_F2: return Key::F2;
-	case GLFW_KEY_F3: return Key::F3;
-	case GLFW_KEY_F4: return Key::F4;
-	case GLFW_KEY_F5: return Key::F5;
-	case GLFW_KEY_F6: return Key::F6;
-	case GLFW_KEY_F7: return Key::F7;
-	case GLFW_KEY_F8: return Key::F8;
-	case GLFW_KEY_F9: return Key::F9;
-	case GLFW_KEY_F10: return Key::F10;
-	case GLFW_KEY_F11: return Key::F11;
-	case GLFW_KEY_F12: return Key::F12;
-	case GLFW_KEY_KP_0: return Key::Kp0;
-	case GLFW_KEY_KP_1: return Key::Kp1;
-	case GLFW_KEY_KP_2: return Key::Kp2;
-	case GLFW_KEY_KP_3: return Key::Kp3;
-	case GLFW_KEY_KP_4: return Key::Kp4;
-	case GLFW_KEY_KP_5: return Key::Kp5;
-	case GLFW_KEY_KP_6: return Key::Kp6;
-	case GLFW_KEY_KP_7: return Key::Kp7;
-	case GLFW_KEY_KP_8: return Key::Kp8;
-	case GLFW_KEY_KP_9: return Key::Kp9;
-	case GLFW_KEY_KP_DECIMAL: return Key::KpDecimal;
-	case GLFW_KEY_KP_DIVIDE: return Key::KpDivide;
-	case GLFW_KEY_KP_MULTIPLY: return Key::KpMultiply;
-	case GLFW_KEY_KP_SUBTRACT: return Key::KpSubtract;
-	case GLFW_KEY_KP_ADD: return Key::KpAdd;
-	case GLFW_KEY_KP_ENTER: return Key::KpEnter;
-	case GLFW_KEY_KP_EQUAL: return Key::KpEqual;
-	case GLFW_KEY_LEFT_SHIFT: return Key::LeftShift;
-	case GLFW_KEY_LEFT_CONTROL: return Key::LeftCtrl;
-	case GLFW_KEY_LEFT_ALT: return Key::LeftAlt;
-	case GLFW_KEY_LEFT_SUPER: return Key::LeftSuper;
-	case GLFW_KEY_RIGHT_SHIFT: return Key::RightShift;
-	case GLFW_KEY_RIGHT_CONTROL: return Key::RightCtrl;
-	case GLFW_KEY_RIGHT_ALT: return Key::RightAlt;
-	case GLFW_KEY_RIGHT_SUPER: return Key::RightSuper;
-	case GLFW_KEY_MENU: return Key::Menu;
+	case GLFW_KEY_ESCAPE:
+		return Key::Escape;
+	case GLFW_KEY_ENTER:
+		return Key::Enter;
+	case GLFW_KEY_TAB:
+		return Key::Tab;
+	case GLFW_KEY_BACKSPACE:
+		return Key::Backspace;
+	case GLFW_KEY_INSERT:
+		return Key::Insert;
+	case GLFW_KEY_DELETE:
+		return Key::Delete;
+	case GLFW_KEY_RIGHT:
+		return Key::Right;
+	case GLFW_KEY_LEFT:
+		return Key::Left;
+	case GLFW_KEY_DOWN:
+		return Key::Down;
+	case GLFW_KEY_UP:
+		return Key::Up;
+	case GLFW_KEY_PAGE_UP:
+		return Key::PageUp;
+	case GLFW_KEY_PAGE_DOWN:
+		return Key::PageDown;
+	case GLFW_KEY_HOME:
+		return Key::Home;
+	case GLFW_KEY_END:
+		return Key::End;
+	case GLFW_KEY_CAPS_LOCK:
+		return Key::CapsLock;
+	case GLFW_KEY_SCROLL_LOCK:
+		return Key::ScrollLock;
+	case GLFW_KEY_NUM_LOCK:
+		return Key::NumLock;
+	case GLFW_KEY_PRINT_SCREEN:
+		return Key::PrintScreen;
+	case GLFW_KEY_PAUSE:
+		return Key::Pause;
+	case GLFW_KEY_F1:
+		return Key::F1;
+	case GLFW_KEY_F2:
+		return Key::F2;
+	case GLFW_KEY_F3:
+		return Key::F3;
+	case GLFW_KEY_F4:
+		return Key::F4;
+	case GLFW_KEY_F5:
+		return Key::F5;
+	case GLFW_KEY_F6:
+		return Key::F6;
+	case GLFW_KEY_F7:
+		return Key::F7;
+	case GLFW_KEY_F8:
+		return Key::F8;
+	case GLFW_KEY_F9:
+		return Key::F9;
+	case GLFW_KEY_F10:
+		return Key::F10;
+	case GLFW_KEY_F11:
+		return Key::F11;
+	case GLFW_KEY_F12:
+		return Key::F12;
+	case GLFW_KEY_KP_0:
+		return Key::Kp0;
+	case GLFW_KEY_KP_1:
+		return Key::Kp1;
+	case GLFW_KEY_KP_2:
+		return Key::Kp2;
+	case GLFW_KEY_KP_3:
+		return Key::Kp3;
+	case GLFW_KEY_KP_4:
+		return Key::Kp4;
+	case GLFW_KEY_KP_5:
+		return Key::Kp5;
+	case GLFW_KEY_KP_6:
+		return Key::Kp6;
+	case GLFW_KEY_KP_7:
+		return Key::Kp7;
+	case GLFW_KEY_KP_8:
+		return Key::Kp8;
+	case GLFW_KEY_KP_9:
+		return Key::Kp9;
+	case GLFW_KEY_KP_DECIMAL:
+		return Key::KpDecimal;
+	case GLFW_KEY_KP_DIVIDE:
+		return Key::KpDivide;
+	case GLFW_KEY_KP_MULTIPLY:
+		return Key::KpMultiply;
+	case GLFW_KEY_KP_SUBTRACT:
+		return Key::KpSubtract;
+	case GLFW_KEY_KP_ADD:
+		return Key::KpAdd;
+	case GLFW_KEY_KP_ENTER:
+		return Key::KpEnter;
+	case GLFW_KEY_KP_EQUAL:
+		return Key::KpEqual;
+	case GLFW_KEY_LEFT_SHIFT:
+		return Key::LeftShift;
+	case GLFW_KEY_LEFT_CONTROL:
+		return Key::LeftCtrl;
+	case GLFW_KEY_LEFT_ALT:
+		return Key::LeftAlt;
+	case GLFW_KEY_LEFT_SUPER:
+		return Key::LeftSuper;
+	case GLFW_KEY_RIGHT_SHIFT:
+		return Key::RightShift;
+	case GLFW_KEY_RIGHT_CONTROL:
+		return Key::RightCtrl;
+	case GLFW_KEY_RIGHT_ALT:
+		return Key::RightAlt;
+	case GLFW_KEY_RIGHT_SUPER:
+		return Key::RightSuper;
+	case GLFW_KEY_MENU:
+		return Key::Menu;
 	default: return Key::None;
 	}
 }
 void GlfwPlatform::onKey(GLFWwindow* w, int key, int, int action, int mods) {
 	if (action != GLFW_PRESS && action != GLFW_REPEAT && action != GLFW_RELEASE) return;
 	Event e{}; e.type = action == GLFW_RELEASE ? EventType::KeyUp : EventType::KeyDown; e.key = mapKey(key); e.repeat = action == GLFW_REPEAT;
-	e.mods = (mods & GLFW_MOD_SHIFT ? static_cast<u8>(Mod::Shift) : 0) | (mods & GLFW_MOD_CONTROL ? static_cast<u8>(Mod::Ctrl) : 0) |
-		(mods & GLFW_MOD_ALT ? static_cast<u8>(Mod::Alt) : 0) | (mods & GLFW_MOD_SUPER ? static_cast<u8>(Mod::Super) : 0);
+	e.mods = (mods & GLFW_MOD_SHIFT ? static_cast<u8>(Mod::Shift) : 0) |
+			 (mods & GLFW_MOD_CONTROL ? static_cast<u8>(Mod::Ctrl) : 0) |
+			 (mods & GLFW_MOD_ALT ? static_cast<u8>(Mod::Alt) : 0) |
+			 (mods & GLFW_MOD_SUPER ? static_cast<u8>(Mod::Super) : 0);
 	push(w, e);
 }
 void GlfwPlatform::onChar(GLFWwindow* w, unsigned int codepoint) {
-	Event e{}; e.type = EventType::TextInput; e.codepoint = codepoint; push(w, e);
+	Event e{};
+	e.type = EventType::TextInput;
+	e.codepoint = codepoint;
+	push(w, e);
 }
-void GlfwPlatform::onClose(GLFWwindow* w) { glfwSetWindowShouldClose(w, GLFW_TRUE); Event e{}; e.type = EventType::Quit; push(w, e); }
+void GlfwPlatform::onClose(GLFWwindow* w) {
+	glfwSetWindowShouldClose(w, GLFW_TRUE);
+	Event e{};
+	e.type = EventType::Quit;
+	push(w, e);
+}
 
 #ifdef _WIN32
 // Client-drawn chrome. The subclass only intercepts WM_NCCALCSIZE (remove the native frame) and
@@ -632,14 +700,16 @@ namespace {
 						if (window->native) glfwGetWindowContentScale(window->native, &scaleX, &scaleY);
 						const LONG radius = static_cast<LONG>(window->cornerRadius * std::max(scaleX, scaleY) + 0.5f);
 						auto outsideCorner = [radius](LONG px, LONG py, LONG cx, LONG cy) {
-							if (radius <= 0) return false;
+							if (radius <= 0)
+								return false;
 							const LONG dx = px - cx, dy = py - cy;
 							return dx * dx + dy * dy > radius * radius;
 						};
 						if ((x < radius && y < radius && outsideCorner(x, y, radius, radius)) ||
 							(x >= width - radius && y < radius && outsideCorner(x, y, width - radius - 1, radius)) ||
 							(x < radius && y >= height - radius && outsideCorner(x, y, radius, height - radius - 1)) ||
-							(x >= width - radius && y >= height - radius && outsideCorner(x, y, width - radius - 1, height - radius - 1)))
+							(x >= width - radius && y >= height - radius &&
+							 outsideCorner(x, y, width - radius - 1, height - radius - 1)))
 							return HTNOWHERE;
 					}
 				}
@@ -689,10 +759,9 @@ void GlfwPlatform::installChrome(Window& window) {
 		// DPI, which reads as a pixelated corner. Repaint it in the app's own background so
 		// the arc keeps DWM's antialiased clip without the stepping frame line.
 		if (window.chromeBorderColor) {
-			const COLORREF border = RGB(
-				static_cast<BYTE>((window.chromeBorderColor >> 24) & 0xFF),
-				static_cast<BYTE>((window.chromeBorderColor >> 16) & 0xFF),
-				static_cast<BYTE>((window.chromeBorderColor >> 8) & 0xFF));
+			const COLORREF border = RGB(static_cast<BYTE>((window.chromeBorderColor >> 24) & 0xFF),
+										static_cast<BYTE>((window.chromeBorderColor >> 16) & 0xFF),
+										static_cast<BYTE>((window.chromeBorderColor >> 8) & 0xFF));
 			DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, &border, sizeof(border));
 		}
 	}

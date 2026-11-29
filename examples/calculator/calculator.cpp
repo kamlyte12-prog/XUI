@@ -36,9 +36,9 @@ namespace {
 		double lastOperand = 0.0;
 		char pending = 0;
 		char lastOp = 0;
-		bool replaceEntry = true; // the next digit replaces the display
+		bool replaceEntry = true;  // the next digit replaces the display
 		bool operandReady = false; // the current entry belongs to the pending operation
-		bool evaluated = false;    // the last action was "="
+		bool evaluated = false;	   // the last action was "="
 		bool error = false;
 
 		bool drawerOpen = false;
@@ -102,11 +102,16 @@ namespace {
 
 		static std::string symbol(char op) {
 			switch (op) {
-			case '+': return "+";
-			case '-': return "−";
-			case '*': return "×";
-			case '/': return "÷";
-			default: return "";
+			case '+':
+				return "+";
+			case '-':
+				return "−";
+			case '*':
+				return "×";
+			case '/':
+				return "÷";
+			default:
+				return "";
 			}
 		}
 
@@ -121,15 +126,23 @@ namespace {
 		// Returns false for division by zero and non-finite results; callers report the reason.
 		static bool calculate(double lhs, double rhs, char op, double& result) {
 			switch (op) {
-			case '+': result = lhs + rhs; break;
-			case '-': result = lhs - rhs; break;
-			case '*': result = lhs * rhs; break;
+			case '+':
+				result = lhs + rhs;
+				break;
+			case '-':
+				result = lhs - rhs;
+				break;
+			case '*':
+				result = lhs * rhs;
+				break;
 			case '/':
 				if (rhs == 0.0)
 					return false;
 				result = lhs / rhs;
 				break;
-			default: result = rhs; break;
+			default:
+				result = rhs;
+				break;
 			}
 			return std::isfinite(result);
 		}
@@ -158,9 +171,9 @@ namespace {
 				const bool present = i < history.size();
 				ui->setModelValue("history" + index, present);
 				ui->runtime().setValue("history-" + index + "-expression",
-					present ? history[i].expression : std::string{});
+									   present ? history[i].expression : std::string{});
 				ui->runtime().setValue("history-" + index + "-result",
-					present ? grouped(history[i].result) : std::string{});
+									   present ? grouped(history[i].result) : std::string{});
 			}
 		}
 
@@ -171,7 +184,7 @@ namespace {
 				const bool present = i < memory.size();
 				ui->setModelValue("memory" + index, present);
 				ui->runtime().setValue("memory-" + index + "-value",
-					present ? grouped(formatNumber(memory[i])) : std::string{});
+									   present ? grouped(formatNumber(memory[i])) : std::string{});
 			}
 		}
 
@@ -353,7 +366,8 @@ namespace {
 				fail(failure(op, accumulator, rhs));
 				return;
 			}
-			expression = grouped(formatNumber(accumulator)) + " " + symbol(op) + " " + grouped(formatNumber(rhs)) + " =";
+			expression =
+				grouped(formatNumber(accumulator)) + " " + symbol(op) + " " + grouped(formatNumber(rhs)) + " =";
 			accumulator = result;
 			lastOp = op;
 			lastOperand = rhs;
@@ -617,35 +631,116 @@ namespace {
 				return;
 			}
 
-			if (event == "onDecimal") { digit('.'); return; }
-			if (event == "onAdd") { operation('+'); return; }
-			if (event == "onSubtract") { operation('-'); return; }
-			if (event == "onMultiply") { operation('*'); return; }
-			if (event == "onDivide") { operation('/'); return; }
-			if (event == "onEquals") { equals(); return; }
-			if (event == "onClear") { clear(); return; }
-			if (event == "onClearEntry") { clearEntry(); return; }
-			if (event == "onBackspace") { backspace(); return; }
-			if (event == "onPercent") { percent(); return; }
-			if (event == "onNegate") { negate(); return; }
-			if (event == "onSquare") { unarySquare(); return; }
-			if (event == "onSquareRoot") { unarySquareRoot(); return; }
-			if (event == "onReciprocal") { unaryReciprocal(); return; }
+			if (event == "onDecimal") {
+				digit('.');
+				return;
+			}
+			if (event == "onAdd") {
+				operation('+');
+				return;
+			}
+			if (event == "onSubtract") {
+				operation('-');
+				return;
+			}
+			if (event == "onMultiply") {
+				operation('*');
+				return;
+			}
+			if (event == "onDivide") {
+				operation('/');
+				return;
+			}
+			if (event == "onEquals") {
+				equals();
+				return;
+			}
+			if (event == "onClear") {
+				clear();
+				return;
+			}
+			if (event == "onClearEntry") {
+				clearEntry();
+				return;
+			}
+			if (event == "onBackspace") {
+				backspace();
+				return;
+			}
+			if (event == "onPercent") {
+				percent();
+				return;
+			}
+			if (event == "onNegate") {
+				negate();
+				return;
+			}
+			if (event == "onSquare") {
+				unarySquare();
+				return;
+			}
+			if (event == "onSquareRoot") {
+				unarySquareRoot();
+				return;
+			}
+			if (event == "onReciprocal") {
+				unaryReciprocal();
+				return;
+			}
 
-			if (event == "onMemoryClear") { memoryClearAll(); return; }
-			if (event == "onMemoryRecall") { memoryRecall(); return; }
-			if (event == "onMemoryStore") { memoryStore(); return; }
-			if (event == "onMemoryAdd") { memoryAddCurrent(); return; }
-			if (event == "onMemorySubtract") { memorySubtractCurrent(); return; }
-			if (event == "onMemoryClearAll") { memoryClearAll(); return; }
-			if (event == "onMemoryPanel") { toggleMemory(); return; }
+			if (event == "onMemoryClear") {
+				memoryClearAll();
+				return;
+			}
+			if (event == "onMemoryRecall") {
+				memoryRecall();
+				return;
+			}
+			if (event == "onMemoryStore") {
+				memoryStore();
+				return;
+			}
+			if (event == "onMemoryAdd") {
+				memoryAddCurrent();
+				return;
+			}
+			if (event == "onMemorySubtract") {
+				memorySubtractCurrent();
+				return;
+			}
+			if (event == "onMemoryClearAll") {
+				memoryClearAll();
+				return;
+			}
+			if (event == "onMemoryPanel") {
+				toggleMemory();
+				return;
+			}
 
-			if (event == "onHistoryClearAll") { clearHistory(); return; }
-			if (event == "onMenu") { toggleMenu(); return; }
-			if (event == "onHistory") { toggleHistory(); return; }
-			if (event == "onMode") { showNotice(); return; }
-			if (event == "onModeStandard") { closePanels(); return; }
-			if (event == "onNoticeClose") { closePanels(); return; }
+			if (event == "onHistoryClearAll") {
+				clearHistory();
+				return;
+			}
+			if (event == "onMenu") {
+				toggleMenu();
+				return;
+			}
+			if (event == "onHistory") {
+				toggleHistory();
+				return;
+			}
+			if (event == "onMode") {
+				showNotice();
+				return;
+			}
+			if (event == "onModeStandard") {
+				closePanels();
+				return;
+			}
+			if (event == "onNoticeClose") {
+				closePanels();
+				return;
+			}
 		}
 	};
 
@@ -663,15 +758,42 @@ namespace {
 		if (ctrl) {
 			// Windows Calculator shortcuts; the memory panel opens from the M⌄ button because
 			// Ctrl+M is already "store in memory".
-			if (shift && raw == 'D') { calc.clearHistory(); return true; }
-			if (raw == 'C') { calc.copyDisplay(); return true; }
-			if (raw == 'V') { calc.paste(); return true; }
-			if (raw == 'H') { calc.toggleHistory(); return true; }
-			if (raw == 'M') { calc.memoryStore(); return true; }
-			if (raw == 'P') { calc.memoryAddCurrent(); return true; }
-			if (raw == 'Q') { calc.memorySubtractCurrent(); return true; }
-			if (raw == 'R') { calc.memoryRecall(); return true; }
-			if (raw == 'L') { calc.memoryClearAll(); return true; }
+			if (shift && raw == 'D') {
+				calc.clearHistory();
+				return true;
+			}
+			if (raw == 'C') {
+				calc.copyDisplay();
+				return true;
+			}
+			if (raw == 'V') {
+				calc.paste();
+				return true;
+			}
+			if (raw == 'H') {
+				calc.toggleHistory();
+				return true;
+			}
+			if (raw == 'M') {
+				calc.memoryStore();
+				return true;
+			}
+			if (raw == 'P') {
+				calc.memoryAddCurrent();
+				return true;
+			}
+			if (raw == 'Q') {
+				calc.memorySubtractCurrent();
+				return true;
+			}
+			if (raw == 'R') {
+				calc.memoryRecall();
+				return true;
+			}
+			if (raw == 'L') {
+				calc.memoryClearAll();
+				return true;
+			}
 			return false;
 		}
 		if (alt)
@@ -686,18 +808,36 @@ namespace {
 		}
 		// Shifted number-row keys: * % √ (main keyboard) and + (= key).
 		if (shift) {
-			if (raw == '8') { calc.operation('*'); return true; }
-			if (raw == '5') { calc.percent(); return true; }
-			if (raw == '2') { calc.unarySquareRoot(); return true; }
-			if (raw == '=') { calc.operation('+'); return true; }
+			if (raw == '8') {
+				calc.operation('*');
+				return true;
+			}
+			if (raw == '5') {
+				calc.percent();
+				return true;
+			}
+			if (raw == '2') {
+				calc.unarySquareRoot();
+				return true;
+			}
+			if (raw == '=') {
+				calc.operation('+');
+				return true;
+			}
 		}
 		if (raw >= '0' && raw <= '9') {
 			calc.digit(static_cast<char>(raw));
 			return true;
 		}
 		// Unshifted Windows Calculator function shortcuts.
-		if (raw == 'R') { calc.unaryReciprocal(); return true; }
-		if (raw == 'Q') { calc.unarySquare(); return true; }
+		if (raw == 'R') {
+			calc.unaryReciprocal();
+			return true;
+		}
+		if (raw == 'Q') {
+			calc.unarySquare();
+			return true;
+		}
 
 		if (key >= xui::Key::Kp0 && key <= xui::Key::Kp9) {
 			calc.digit(static_cast<char>('0' + (raw - static_cast<unsigned>(xui::Key::Kp0))));

@@ -63,7 +63,9 @@ namespace xui {
 
 		f32 lastResizeInset() const { return m_resizeInset; }
 		f32 lastCornerRadius() const { return m_cornerRadius; }
-		u32 lastChromeBorderColor() const { return m_chromeBorderColor; }
+		u32 lastChromeBorderColor() const {
+			return m_chromeBorderColor;
+		}
 		/// Windows created but not yet destroyed (the main window plus any native tear-off surfaces).
 		u32 liveWindowCount() const;
 		/// Windows requested through createWindow() with WindowDesc::visible == false.
